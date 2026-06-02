@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahman Xerox & E-Sevai Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #04080f;
+  --bg2: #070d18;
+  --surface: #0a1220;
+  --card: #0d1928;
+  --border: #132030;
+  --border2: #1a2d42;
+  --neon: #00f5ff;
+  --neon2: #7b2fff;
+  --neon3: #ff2d78;
+  --green: #00ff88;
+  --amber: #ffb700;
+  --text: #e8f4ff;
+  --muted: #3d5570;
+  --muted2: #5d7a9a;
+  --font: 'Space Grotesk', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --glow: 0 0 24px rgba(0,245,255,0.25);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  overflow-x:hidden;
+  /* BG THEME: animated circuit / particle grid */
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(0,245,255,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 90% 110%, rgba(123,47,255,0.06) 0%, transparent 50%);
+}
+
+/* ── ANIMATED BG CIRCUIT OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(rgba(0,245,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.015) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,245,255,0.008) 3px,rgba(0,245,255,0.008) 6px);
+}
+
+/* ── FLOATING PARTICLES ── */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--neon);opacity:0;
+  animation:float-particle linear infinite;
+}
+@keyframes float-particle{
+  0%{transform:translateY(100vh) translateX(0);opacity:0;}
+  10%{opacity:0.6;}
+  90%{opacity:0.2;}
+  100%{transform:translateY(-10vh) translateX(30px);opacity:0;}
+}
+
+/* PAGES */
+.page{display:none;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(4,8,15,0.88);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border2);
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+nav::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--neon) 30%,var(--neon2) 70%,transparent 100%);
+  opacity:0.45;
+}
+.nav-brand{
+  font-family:var(--mono);font-size:17px;font-weight:700;
+  color:white;cursor:pointer;display:flex;align-items:center;gap:10px;letter-spacing:-0.02em;
+}
+.nav-logo{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--bg);box-shadow:var(--glow);
+}
+.brand-rx{color:var(--neon);}
+.nav-links{display:flex;gap:4px;align-items:center;}
+.nav-links a{
+  color:var(--muted2);text-decoration:none;font-size:13px;font-weight:500;
+  padding:7px 13px;border-radius:6px;transition:all 0.2s;cursor:pointer;
+  font-family:var(--mono);letter-spacing:0.02em;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--neon);background:rgba(0,245,255,0.07);}
+.nav-cta{background:linear-gradient(135deg,var(--neon),var(--neon2)) !important;color:var(--bg) !important;font-weight:700 !important;box-shadow:var(--glow);}
+.nav-cta:hover{opacity:0.85 !important;transform:translateY(-1px) !important;}
+
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--neon);border-radius:2px;transition:0.3s;}
+.mobile-menu{
+  display:none;position:fixed;top:64px;left:0;right:0;
+  background:rgba(4,8,15,0.98);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border2);padding:16px;
+  flex-direction:column;gap:4px;z-index:998;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--muted2);text-decoration:none;font-size:14px;font-weight:500;padding:12px 16px;border-radius:8px;cursor:pointer;transition:0.2s;font-family:var(--mono);}
+.mobile-menu a:hover{background:rgba(0,245,255,0.07);color:var(--neon);}
+
+/* ── BUTTONS ── */
+.btn-neon{
+  padding:12px 28px;background:transparent;border:1px solid var(--neon);color:var(--neon);
+  font-weight:600;font-size:14px;border-radius:6px;cursor:pointer;transition:all 0.25s;
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);letter-spacing:0.04em;
+  text-decoration:none;box-shadow:inset 0 0 20px rgba(0,245,255,0.04),0 0 18px rgba(0,245,255,0.1);
+}
+.btn-neon:hover{background:rgba(0,245,255,0.1);box-shadow:0 0 30px rgba(0,245,255,0.3);transform:translateY(-2px);}
+.btn-solid{
+  padding:12px 28px;background:linear-gradient(135deg,var(--neon),var(--neon2));
+  color:var(--bg);font-weight:700;font-size:14px;border-radius:6px;cursor:pointer;
+  transition:all 0.25s;border:none;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);letter-spacing:0.04em;text-decoration:none;
+  box-shadow:0 0 28px rgba(0,245,255,0.28);
+}
+.btn-solid:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 8px 36px rgba(0,245,255,0.38);}
+
+/* ── PAGE CHIP ── */
+.page-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,245,255,0.06);border:1px solid rgba(0,245,255,0.18);
+  color:var(--neon);border-radius:4px;padding:5px 14px;
+  font-size:11px;font-weight:600;font-family:var(--mono);letter-spacing:0.1em;text-transform:uppercase;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:100px 5% 60px;position:relative;overflow:hidden;
+}
+.hero-status{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,245,255,0.06);border:1px solid rgba(0,245,255,0.2);
+  color:var(--neon);border-radius:4px;padding:6px 16px;
+  font-size:12px;font-weight:500;margin-bottom:32px;
+  font-family:var(--mono);letter-spacing:0.08em;text-transform:uppercase;
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px var(--green);}50%{opacity:0.3;box-shadow:none;}}
+.hero h1{
+  font-size:clamp(40px,7.5vw,90px);font-weight:700;line-height:1.0;
+  margin-bottom:22px;letter-spacing:-0.03em;animation:fadeUp 0.7s ease both;
+}
+.h1-neon{color:var(--neon);text-shadow:0 0 40px rgba(0,245,255,0.5);}
+.h1-dim{color:var(--muted2);}
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);color:var(--muted2);max-width:520px;
+  line-height:1.7;margin-bottom:38px;animation:fadeUp 0.7s 0.1s ease both;font-family:var(--mono);
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.7s 0.2s ease both;}
+
+/* terminal */
+.terminal{
+  margin-top:56px;width:100%;max-width:600px;
+  background:rgba(10,18,32,0.9);border:1px solid var(--border2);border-radius:10px;
+  overflow:hidden;box-shadow:0 0 40px rgba(0,245,255,0.07),0 0 0 1px rgba(0,245,255,0.05);
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 14px;background:rgba(5,10,20,0.9);border-bottom:1px solid var(--border2);
+}
+.t-dot{width:11px;height:11px;border-radius:50%;}
+.t-title{margin:0 auto;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.1em;}
+.terminal-body{padding:18px 22px;text-align:left;}
+.t-line{font-family:var(--mono);font-size:13px;line-height:2.1;display:flex;align-items:center;gap:10px;}
+.t-prompt{color:var(--neon2);}
+.t-cmd{color:var(--neon);}
+.t-out{color:var(--muted2);}
+.t-ok{color:var(--green);}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--neon);border-radius:1px;animation:cur 1s step-end infinite;vertical-align:middle;}
+@keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+
+/* stats */
+.stats-row{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  margin-top:48px;border:1px solid var(--border2);border-radius:8px;
+  overflow:hidden;width:100%;max-width:640px;background:rgba(13,25,40,0.8);
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.stat{flex:1;min-width:130px;padding:22px 16px;text-align:center;border-right:1px solid var(--border2);position:relative;}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--neon);display:block;letter-spacing:-0.02em;}
+.stat-label{font-size:11px;color:var(--muted);margin-top:4px;font-family:var(--mono);letter-spacing:0.08em;}
+
+/* marquee */
+.marquee-wrap{
+  width:100%;overflow:hidden;padding:13px 0;
+  border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+  background:rgba(0,245,255,0.015);position:relative;
+}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;}
+.marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.marquee-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+.marquee-track{display:flex;gap:40px;white-space:nowrap;animation:marquee 26s linear infinite;}
+.marquee-track span{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.14em;}
+.marquee-track span i{margin-right:8px;color:var(--neon);}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── PAGE HERO ── */
+.page-hero{
+  padding:108px 5% 48px;text-align:center;position:relative;overflow:hidden;
+}
+.page-hero h1{font-size:clamp(32px,5vw,60px);font-weight:700;letter-spacing:-0.03em;margin-bottom:10px;}
+.page-hero h1 .neon{color:var(--neon);}
+.page-hero p{color:var(--muted2);font-size:15px;max-width:480px;margin:auto;font-family:var(--mono);}
+
+/* ── SERVICE CARDS ── */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:14px;padding:18px 5% 80px;max-width:1300px;margin:auto;
+}
+.svc-card{
+  background:rgba(13,25,40,0.85);border:1px solid var(--border2);
+  border-radius:10px;padding:26px;transition:all 0.3s;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--neon),var(--neon2));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.svc-card:hover{border-color:rgba(0,245,255,0.28);box-shadow:0 0 40px rgba(0,245,255,0.07),0 20px 60px rgba(0,0,0,0.5);transform:translateY(-4px);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-corner{position:absolute;top:0;right:0;width:50px;height:50px;background:linear-gradient(225deg,rgba(0,245,255,0.05),transparent);border-bottom-left-radius:100%;}
+.svc-icon{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:14px;border:1px solid var(--border2);background:rgba(0,245,255,0.05);color:var(--neon);}
+.svc-card h3{font-size:17px;font-weight:700;margin-bottom:7px;letter-spacing:-0.02em;}
+.svc-card>p{color:var(--muted2);font-size:13px;line-height:1.6;margin-bottom:16px;}
+
+.docs-toggle{background:rgba(255,255,255,0.02);border:1px solid var(--border2);border-radius:6px;overflow:hidden;margin-bottom:8px;}
+.docs-toggle summary{padding:9px 13px;cursor:pointer;font-size:12px;font-weight:600;color:var(--neon);list-style:none;display:flex;align-items:center;gap:8px;user-select:none;font-family:var(--mono);letter-spacing:0.04em;}
+.docs-toggle summary::-webkit-details-marker{display:none;}
+.docs-toggle summary::after{content:'↓';margin-left:auto;transition:0.2s;font-family:var(--mono);}
+.docs-toggle[open] summary::after{transform:rotate(180deg);}
+.docs-toggle ul{padding:0 13px 11px;list-style:none;}
+.docs-toggle li{padding:4px 0;font-size:12px;color:var(--muted2);border-bottom:1px solid var(--border);font-family:var(--mono);}
+.docs-toggle li:last-child{border:none;}
+.docs-toggle li::before{content:'> ';color:var(--neon);font-weight:700;}
+
+.svc-link{
+  display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:6px;
+  background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.15);
+  color:var(--neon);text-decoration:none;font-weight:600;font-size:12px;margin-top:14px;
+  transition:all 0.2s;font-family:var(--mono);letter-spacing:0.04em;cursor:pointer;
+}
+.svc-link:hover{background:rgba(0,245,255,0.1);border-color:rgba(0,245,255,0.35);box-shadow:0 0 18px rgba(0,245,255,0.1);}
+.svc-link i{font-size:11px;margin-left:auto;}
+
+/* ── TEAM / ABOUT ── */
+.about-wrap{padding:108px 5% 80px;max-width:1200px;margin:auto;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-bottom:64px;}
+.about-visual{position:relative;border-radius:10px;overflow:hidden;}
+.about-visual img{width:100%;border-radius:10px;display:block;filter:brightness(0.65) saturate(0.75);}
+.about-visual-overlay{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,rgba(0,245,255,0.12),transparent 60%);border:1px solid rgba(0,245,255,0.12);}
+.about-visual::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 4px,rgba(0,245,255,0.025) 4px,rgba(0,245,255,0.025) 8px);pointer-events:none;}
+.about-badge-float{position:absolute;bottom:18px;left:18px;background:rgba(4,8,15,0.92);backdrop-filter:blur(10px);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;}
+.about-badge-float strong{font-family:var(--mono);font-size:24px;color:var(--neon);display:block;}
+.about-badge-float span{font-size:12px;color:var(--muted);font-family:var(--mono);}
+.about-text h2{font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.1;margin-bottom:20px;letter-spacing:-0.03em;}
+.about-text h2 em{color:var(--neon);font-style:normal;}
+.about-text p{color:var(--muted2);line-height:1.8;font-size:15px;margin-bottom:14px;}
+
+/* owner card */
+.owner-card{
+  background:linear-gradient(135deg,rgba(0,245,255,0.07),rgba(123,47,255,0.06));
+  border:1px solid rgba(0,245,255,0.2);border-radius:10px;padding:22px;margin-bottom:24px;
+  display:flex;align-items:center;gap:16px;
+}
+.owner-avatar{
+  width:56px;height:56px;border-radius:50%;min-width:56px;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--bg);font-weight:700;font-family:var(--mono);
+  box-shadow:0 0 20px rgba(0,245,255,0.3);
+}
+.owner-info strong{display:block;font-size:17px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em;}
+.owner-info span{font-family:var(--mono);font-size:12px;color:var(--neon);letter-spacing:0.06em;}
+
+/* team grid */
+.team-section{margin-top:64px;}
+.team-section h2{font-size:clamp(24px,3.5vw,42px);font-weight:700;letter-spacing:-0.03em;margin-bottom:6px;}
+.team-section .sub{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:28px;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.team-card{
+  background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:10px;padding:24px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--neon),var(--neon2));transform:scaleX(0);transform-origin:left;transition:0.3s;}
+.team-card:hover{border-color:rgba(0,245,255,0.25);transform:translateY(-4px);box-shadow:0 0 30px rgba(0,245,255,0.07);}
+.team-card:hover::before{transform:scaleX(1);}
+.team-avatar{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(123,47,255,0.15));
+  border:1px solid rgba(0,245,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:var(--neon);margin-bottom:14px;
+}
+.team-card h4{font-size:16px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em;}
+.team-role{font-family:var(--mono);font-size:11px;color:var(--neon);letter-spacing:0.08em;margin-bottom:14px;text-transform:uppercase;}
+.team-phone{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.12);
+  border-radius:6px;padding:9px 12px;
+  font-family:var(--mono);font-size:13px;color:var(--text);text-decoration:none;
+  transition:0.2s;
+}
+.team-phone:hover{background:rgba(0,245,255,0.1);border-color:rgba(0,245,255,0.3);color:var(--neon);}
+.team-phone i{color:var(--neon);font-size:12px;}
+
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:22px;}
+.feat{background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:8px;padding:18px;transition:border-color 0.2s;}
+.feat:hover{border-color:rgba(0,245,255,0.25);}
+.feat i{font-size:18px;color:var(--neon);margin-bottom:10px;}
+.feat h4{font-size:14px;font-weight:700;margin-bottom:5px;letter-spacing:-0.01em;}
+.feat p{font-size:12px;color:var(--muted2);line-height:1.5;font-family:var(--mono);}
+
+/* ── PAYMENT ── */
+.payment-wrap{padding:108px 5% 80px;max-width:1000px;margin:auto;}
+.payment-header{text-align:center;margin-bottom:44px;}
+.payment-header h1{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-0.03em;margin-bottom:10px;}
+.payment-header p{color:var(--muted2);font-size:15px;font-family:var(--mono);}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.pay-card{background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:10px;padding:30px;text-align:center;position:relative;overflow:hidden;}
+.pay-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--neon),var(--neon2));}
+.pay-card h3{font-size:19px;font-weight:700;margin-bottom:5px;letter-spacing:-0.02em;}
+.pay-icon{font-size:34px;margin-bottom:12px;display:block;}
+.qr-box{width:172px;height:172px;margin:16px auto;background:white;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 28px rgba(0,245,255,0.14);}
+.qr-grid{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);gap:1.5px;width:100%;height:100%;}
+.qr-c{border-radius:1px;}
+.upi-id{background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.18);border-radius:6px;padding:10px 14px;font-family:var(--mono);font-size:14px;color:var(--neon);margin:12px 0;display:flex;align-items:center;justify-content:center;gap:10px;}
+.copy-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;transition:color 0.2s;}
+.copy-btn:hover{color:var(--neon);}
+.pay-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px;font-family:var(--mono);}
+.cash-steps{list-style:none;text-align:left;margin:16px 0;}
+.cash-steps li{padding:10px 0;border-bottom:1px solid var(--border2);font-size:13px;color:var(--muted2);display:flex;align-items:flex-start;gap:12px;font-family:var(--mono);}
+.cash-steps li:last-child{border:none;}
+.step-num{min-width:24px;height:24px;background:linear-gradient(135deg,var(--amber),#ff9a5c);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--bg);font-family:var(--mono);}
+.pricing-section{margin-top:46px;}
+.pricing-section h2{font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:-0.02em;}
+.pricing-section .sub{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:20px;}
+.price-table{background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:10px;overflow:hidden;}
+.price-table table{width:100%;border-collapse:collapse;}
+.price-table th{background:rgba(0,245,255,0.05);padding:12px 16px;text-align:left;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--neon);text-transform:uppercase;letter-spacing:0.1em;border-bottom:1px solid var(--border2);}
+.price-table td{padding:11px 16px;font-size:13px;border-top:1px solid var(--border);color:var(--muted2);font-family:var(--mono);}
+.price-table tr:hover td{background:rgba(0,245,255,0.02);}
+.price-tag{color:var(--green);font-weight:700;}
+
+/* ── CONTACT ── */
+.contact-wrap{padding:108px 5% 80px;max-width:1100px;margin:auto;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:38px;align-items:start;}
+.contact-info h1{font-size:clamp(28px,4vw,48px);font-weight:700;margin-bottom:12px;letter-spacing:-0.03em;}
+.contact-info h1 em{color:var(--neon);font-style:normal;}
+.contact-info p{color:var(--muted2);font-size:15px;line-height:1.7;margin-bottom:28px;font-family:var(--mono);}
+.contact-items{display:flex;flex-direction:column;gap:11px;margin-bottom:28px;}
+.contact-item{display:flex;align-items:flex-start;gap:14px;background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:8px;padding:16px;transition:border-color 0.2s;}
+.contact-item:hover{border-color:rgba(0,245,255,0.22);}
+.c-icon{width:40px;height:40px;border-radius:7px;min-width:40px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(0,245,255,0.08);color:var(--neon);border:1px solid rgba(0,245,255,0.14);}
+.c-text strong{display:block;font-weight:600;margin-bottom:3px;font-size:12px;color:var(--text);font-family:var(--mono);}
+.c-text span{font-size:13px;color:var(--muted2);line-height:1.5;font-family:var(--mono);}
+.c-text a{color:var(--neon);text-decoration:none;}
+.c-text a:hover{text-decoration:underline;}
+.hours-card{background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:8px;padding:22px;}
+.hours-card h3{font-size:15px;font-weight:700;margin-bottom:16px;font-family:var(--mono);color:var(--neon);}
+.hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;font-family:var(--mono);}
+.hours-row:last-child{border:none;}
+.hours-row .day{color:var(--muted2);}
+.hours-row .time{color:var(--green);font-weight:600;}
+.hours-row .closed{color:var(--neon3);}
+.map-card{background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:10px;overflow:hidden;}
+.map-frame{width:100%;height:290px;border:0;display:block;filter:grayscale(0.25) contrast(1.1) hue-rotate(160deg) brightness(0.85);}
+.map-footer{padding:16px;}
+.map-footer p{font-size:13px;color:var(--muted2);line-height:1.6;font-family:var(--mono);}
+.map-footer strong{color:var(--text);}
+.dir-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,var(--neon),var(--neon2));color:var(--bg);text-decoration:none;border-radius:6px;font-weight:700;font-size:12px;transition:0.2s;font-family:var(--mono);letter-spacing:0.04em;box-shadow:0 0 18px rgba(0,245,255,0.2);}
+.dir-btn:hover{opacity:0.88;transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{background:#020509;border-top:1px solid var(--border2);padding:46px 5% 26px;position:relative;z-index:1;}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),var(--neon2),transparent);opacity:0.3;}
+.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:32px;}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;margin-top:12px;max-width:260px;font-family:var(--mono);}
+.footer-col h4{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--neon);margin-bottom:13px;}
+.footer-col a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:4px 0;transition:color 0.2s;cursor:pointer;font-family:var(--mono);}
+.footer-col a:hover{color:var(--neon);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:auto;}
+.footer-bottom p{font-size:12px;color:var(--muted);font-family:var(--mono);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--surface);border:1px solid var(--green);color:var(--green);padding:12px 20px;border-radius:6px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none;font-family:var(--mono);box-shadow:0 0 20px rgba(0,255,136,0.2);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* SECTION TITLE */
+.section-title{font-size:clamp(26px,4vw,44px);font-weight:700;letter-spacing:-0.03em;}
+.section-sub{color:var(--muted2);font-size:14px;margin-top:7px;font-family:var(--mono);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-grid,.payment-methods,.contact-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .footer-inner{grid-template-columns:1fr;}
+  .stats-row{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--border2);}
+  .stat:last-child{border:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo"><i class="fa-solid fa-print"></i></div>
+    RAHMAN<span class="brand-rx">.XRX</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">~/home</a>
+    <a onclick="showPage('services')" id="nav-services">services</a>
+    <a onclick="showPage('about')" id="nav-about">about</a>
+    <a onclick="showPage('payment')" id="nav-payment">payment</a>
+    <a onclick="showPage('contact')" id="nav-contact" class="nav-cta">contact</a>
+  </div>
+  <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMobile()">~/home</a>
+  <a onclick="showPage('services');toggleMobile()">services</a>
+  <a onclick="showPage('about');toggleMobile()">about</a>
+  <a onclick="showPage('payment');toggleMobile()">payment</a>
+  <a onclick="showPage('contact');toggleMobile()">contact</a>
+</div>
+
+<!-- ══════════════════════════════ HOME ══════════════════════════════ -->
+<div class="page active" id="page-home">
+  <header class="hero">
+    <div class="hero-status"><div class="status-dot"></div>E-SEVAI CENTER · PORUR, CHENNAI · OPEN NOW</div>
+    <h1>
+      <span style="display:block;color:var(--text);">Government</span>
+      <span class="h1-neon">Services.</span>
+      <span class="h1-dim" style="display:block;">Simplified.</span>
+    </h1>
+    <p class="hero-sub">// Fast, reliable Aadhaar, PAN, Passport, Patta Chitta, Voter ID &amp; more — all in Porur.</p>
+    <div class="hero-btns">
+      <button class="btn-solid" onclick="showPage('services')"><i class="fa-solid fa-terminal"></i> Explore Services</button>
+      <button class="btn-neon" onclick="showPage('contact')"><i class="fa-solid fa-location-dot"></i> Find Us</button>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot" style="background:#ff5f57;"></div>
+        <div class="t-dot" style="background:#febc2e;"></div>
+        <div class="t-dot" style="background:#28c840;"></div>
+        <span class="t-title">rahman-xerox — esevai@porur ~ owner: mohammed sulthan</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">status --all-services</span></div>
+        <div class="t-line"><span class="t-out">→ Aadhaar / PAN / Passport.....</span><span class="t-ok">ACTIVE</span></div>
+        <div class="t-line"><span class="t-out">→ Patta Chitta / VoterID......</span><span class="t-ok">ACTIVE</span></div>
+        <div class="t-line"><span class="t-out">→ Ration Card / Certificates..</span><span class="t-ok">ACTIVE</span></div>
+        <div class="t-line"><span class="t-out">→ Xerox / Print / Lamination..</span><span class="t-ok">ACTIVE</span></div>
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">call 9444842282<span class="t-cursor"></span></span></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">5K+</span><div class="stat-label">CUSTOMERS</div></div>
+      <div class="stat"><span class="stat-num">10+</span><div class="stat-label">SERVICES</div></div>
+      <div class="stat"><span class="stat-num">24H</span><div class="stat-label">PROCESSING</div></div>
+      <div class="stat"><span class="stat-num">10Y</span><div class="stat-label">EXPERIENCE</div></div>
+    </div>
+  </header>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span><i class="fa-solid fa-id-card"></i>AADHAAR</span>
+      <span><i class="fa-solid fa-address-card"></i>PAN CARD</span>
+      <span><i class="fa-solid fa-passport"></i>PASSPORT</span>
+      <span><i class="fa-solid fa-map"></i>PATTA CHITTA</span>
+      <span><i class="fa-solid fa-vote-yea"></i>VOTER ID</span>
+      <span><i class="fa-solid fa-house"></i>RATION CARD</span>
+      <span><i class="fa-solid fa-file-lines"></i>CERTIFICATES</span>
+      <span><i class="fa-solid fa-car"></i>DRIVING LICENCE</span>
+      <span><i class="fa-solid fa-print"></i>XEROX & PRINT</span>
+      <span><i class="fa-solid fa-briefcase"></i>UDYAM / MSME</span>
+      <span><i class="fa-solid fa-id-card"></i>AADHAAR</span>
+      <span><i class="fa-solid fa-address-card"></i>PAN CARD</span>
+      <span><i class="fa-solid fa-passport"></i>PASSPORT</span>
+      <span><i class="fa-solid fa-map"></i>PATTA CHITTA</span>
+      <span><i class="fa-solid fa-vote-yea"></i>VOTER ID</span>
+      <span><i class="fa-solid fa-house"></i>RATION CARD</span>
+      <span><i class="fa-solid fa-file-lines"></i>CERTIFICATES</span>
+      <span><i class="fa-solid fa-car"></i>DRIVING LICENCE</span>
+      <span><i class="fa-solid fa-print"></i>XEROX & PRINT</span>
+      <span><i class="fa-solid fa-briefcase"></i>UDYAM / MSME</span>
+    </div>
+  </div>
+
+  <!-- Quick services home -->
+  <section style="padding:66px 5%;max-width:1300px;margin:auto;">
+    <div style="text-align:center;margin-bottom:40px;">
+      <h2 class="section-title">Quick <span style="color:var(--neon)">Access</span></h2>
+      <p class="section-sub">// tap any service to open the official government portal</p>
+    </div>
+    <div class="services-grid" style="padding:0;">
+      <div class="svc-card" style="cursor:pointer" onclick="window.open('https://myaadhaar.uidai.gov.in','_blank')">
+        <div class="svc-corner"></div>
+        <div class="svc-icon"><i class="fa-solid fa-id-card"></i></div>
+        <h3>Aadhaar Services</h3>
+        <p>Update, correct and reprint your Aadhaar. Biometric services available.</p>
+        <a href="https://myaadhaar.uidai.gov.in" target="_blank" class="svc-link">myaadhaar.uidai.gov.in <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="svc-card" style="cursor:pointer" onclick="window.open('https://onlineservices.proteantech.in/paam/endUserRegisterContact.html','_blank')">
+        <div class="svc-corner"></div>
+        <div class="svc-icon" style="color:var(--amber);background:rgba(255,183,0,0.08);border-color:rgba(255,183,0,0.2);"><i class="fa-solid fa-address-card"></i></div>
+        <h3>PAN Card</h3>
+        <p>New PAN, correction or reprint via Protean (NSDL) official portal.</p>
+        <a href="https://onlineservices.proteantech.in/paam/endUserRegisterContact.html" target="_blank" class="svc-link" style="color:var(--amber);border-color:rgba(255,183,0,0.2);background:rgba(255,183,0,0.05);">proteantech.in <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="svc-card" style="cursor:pointer" onclick="window.open('https://edistrict.tn.gov.in/eDistrict/LandServices/ViewPattaFMBChitta.htm','_blank')">
+        <div class="svc-corner"></div>
+        <div class="svc-icon" style="color:#34d399;background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2);"><i class="fa-solid fa-map"></i></div>
+        <h3>Patta Chitta</h3>
+        <p>View and download Patta, Chitta &amp; FMB via TN e-District land services portal.</p>
+        <a href="https://edistrict.tn.gov.in/eDistrict/LandServices/ViewPattaFMBChitta.htm" target="_blank" class="svc-link" style="color:#34d399;border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.05);">eservices.tn.gov.in <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="svc-card" style="cursor:pointer" onclick="window.open('https://voters.eci.gov.in','_blank')">
+        <div class="svc-corner"></div>
+        <div class="svc-icon" style="color:var(--neon2);background:rgba(123,47,255,0.08);border-color:rgba(123,47,255,0.2);"><i class="fa-solid fa-vote-yea"></i></div>
+        <h3>Voter ID (EPIC)</h3>
+        <p>Apply for new Voter ID, corrections and e-EPIC download via ECI Voter portal.</p>
+        <a href="https://voters.eci.gov.in" target="_blank" class="svc-link" style="color:var(--neon2);border-color:rgba(123,47,255,0.2);background:rgba(123,47,255,0.05);">voters.eci.gov.in <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="svc-card" style="cursor:pointer" onclick="window.open('https://passportindia.gov.in','_blank')">
+        <div class="svc-corner"></div>
+        <div class="svc-icon" style="color:var(--neon3);background:rgba(255,45,120,0.07);border-color:rgba(255,45,120,0.2);"><i class="fa-solid fa-passport"></i></div>
+        <h3>Passport Apply</h3>
+        <p>New passport or renewal with appointment at Chennai Passport Seva Kendra.</p>
+        <a href="https://passportindia.gov.in" target="_blank" class="svc-link" style="color:var(--neon3);border-color:rgba(255,45,120,0.2);background:rgba(255,45,120,0.04);">passportindia.gov.in <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-corner"></div>
+        <div class="svc-icon"><i class="fa-solid fa-print"></i></div>
+        <h3>Xerox & Printing</h3>
+        <p>B&W xerox, color print, scanning, lamination — walk in anytime!</p>
+        <a onclick="showPage('contact')" class="svc-link">Visit Our Shop → Porur <i class="fa-solid fa-location-dot"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div style="padding:0 5% 76px;max-width:1200px;margin:auto;">
+    <div style="background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:10px;padding:46px;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.02) 1px,transparent 1px);background-size:40px 40px;"></div>
+      <div style="position:relative;z-index:1;">
+        <div class="page-chip" style="margin-bottom:16px;"><i class="fa-solid fa-phone"></i> DIRECT LINE</div>
+        <h2 style="font-size:clamp(22px,3vw,36px);font-weight:700;letter-spacing:-0.03em;margin-bottom:8px;">Need Help? <span style="color:var(--neon)">Call Instantly</span></h2>
+        <p style="color:var(--muted2);font-size:14px;margin-bottom:26px;font-family:var(--mono);">// open 7 days · fast turnaround · transparent pricing</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="tel:9444842282" class="btn-solid"><i class="fa-solid fa-phone"></i> 9444842282</a>
+          <button class="btn-neon" onclick="showPage('payment')"><i class="fa-solid fa-qrcode"></i> Pay Online</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand" style="font-size:15px;cursor:default"><div class="nav-logo"><i class="fa-solid fa-print"></i></div>RAHMAN<span class="brand-rx">.XRX</span></div>
+        <p>Trusted E-Sevai Center in Porur, Chennai. Owner: Mohammed Sulthan. Since 2014.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// services</h4>
+        <a onclick="showPage('services')">Aadhaar</a>
+        <a onclick="showPage('services')">PAN Card</a>
+        <a onclick="showPage('services')">Patta Chitta</a>
+        <a onclick="showPage('services')">Voter ID</a>
+        <a onclick="showPage('services')">Passport</a>
+        <a onclick="showPage('services')">Certificates</a>
+      </div>
+      <div class="footer-col">
+        <h4>// links</h4>
+        <a onclick="showPage('about')">About & Team</a>
+        <a onclick="showPage('payment')">Payment</a>
+        <a onclick="showPage('contact')">Contact & Map</a>
+        <a href="tel:9444842282">Call: 9444842282</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Rahman Xerox & E-Sevai Center · Porur, Chennai</p>
+      <p style="color:var(--muted);">Owner: Mohammed Sulthan</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════ SERVICES ══════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="page-chip" style="margin-bottom:16px;"><i class="fa-solid fa-bolt"></i> 10 Service Modules</div>
+    <h1>Our <span class="neon">Services</span></h1>
+    <p>// click any card to open the official government portal directly</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- AADHAAR -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon"><i class="fa-solid fa-id-card"></i></div>
+      <h3>Aadhaar Services</h3>
+      <p>Update name, address, DOB or mobile. Biometric update and e-Aadhaar print.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Old Aadhaar Card</li><li>Registered Mobile Number</li><li>Address Proof (EB Bill / Agreement)</li><li>Date of Birth Proof (if updating)</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Bring documents to center</li><li>Fill Aadhaar update form</li><li>Biometric verification</li><li>Submit application online</li><li>Receive URN slip</li><li>Track on UIDAI portal</li></ul>
+      </details>
+      <a href="https://myaadhaar.uidai.gov.in" target="_blank" class="svc-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> myaadhaar.uidai.gov.in</a>
+    </div>
+
+    <!-- PAN -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:var(--amber);background:rgba(255,183,0,0.08);border-color:rgba(255,183,0,0.2);"><i class="fa-solid fa-address-card"></i></div>
+      <h3>PAN Card Apply</h3>
+      <p>New PAN, correction or reprint through Protean eGov Technologies (NSDL).</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card (mandatory)</li><li>Passport Size Photo (2 copies)</li><li>Signature on white paper</li><li>Registered Mobile Number</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Submit Aadhaar and photo</li><li>Fill Form 49A online</li><li>Upload photo & signature</li><li>Pay ₹107 portal fee</li><li>Get 15-digit acknowledgment</li><li>PAN delivered in 15–20 days</li></ul>
+      </details>
+      <a href="https://onlineservices.proteantech.in/paam/endUserRegisterContact.html" target="_blank" class="svc-link" style="color:var(--amber);border-color:rgba(255,183,0,0.2);background:rgba(255,183,0,0.05);"><i class="fa-solid fa-arrow-up-right-from-square"></i> proteantech.in (NSDL)</a>
+    </div>
+
+    <!-- PASSPORT -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:var(--neon3);background:rgba(255,45,120,0.07);border-color:rgba(255,45,120,0.2);"><i class="fa-solid fa-passport"></i></div>
+      <h3>Passport Apply</h3>
+      <p>New passport and renewal with appointment booking at Chennai PSK.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card</li><li>Birth Certificate / 10th Certificate</li><li>Address Proof (EB Bill)</li><li>Passport Photos (2 copies)</li><li>Old Passport (renewal only)</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Verify all documents</li><li>Register on Passport Seva portal</li><li>Fill application form</li><li>Pay ₹1500 portal fee</li><li>Book appointment at PSK Chennai</li><li>Attend with originals</li></ul>
+      </details>
+      <a href="https://passportindia.gov.in" target="_blank" class="svc-link" style="color:var(--neon3);border-color:rgba(255,45,120,0.2);background:rgba(255,45,120,0.04);"><i class="fa-solid fa-arrow-up-right-from-square"></i> passportindia.gov.in</a>
+    </div>
+
+    <!-- PATTA CHITTA -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:#34d399;background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2);"><i class="fa-solid fa-map"></i></div>
+      <h3>Patta Chitta</h3>
+      <p>View, verify and download Patta, Chitta, A-Register extract &amp; FMB (Field Measurement Book) for land records in Tamil Nadu.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Survey Number / Patta Number</li><li>District / Taluk / Village details</li><li>Owner Name</li><li>Aadhaar Card (for mutations)</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Provide survey / patta number</li><li>Select district, taluk and village</li><li>Search on TN e-Services portal</li><li>View and download Patta / Chitta</li><li>Print certified copy if required</li></ul>
+      </details>
+      <a href="https://eservices.tn.gov.in/eservicesnew/index.html" target="_blank" class="svc-link" style="color:#34d399;border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.05);"><i class="fa-solid fa-arrow-up-right-from-square"></i> eservices.tn.gov.in</a>
+    </div>
+
+    <!-- VOTER ID -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:var(--neon2);background:rgba(123,47,255,0.08);border-color:rgba(123,47,255,0.2);"><i class="fa-solid fa-vote-yea"></i></div>
+      <h3>Voter ID (EPIC)</h3>
+      <p>New Voter ID registration, corrections, e-EPIC download and electoral roll verification via ECI Voter portal.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card</li><li>Passport Size Photo</li><li>Age Proof (10th / Birth Certificate)</li><li>Address Proof (EB Bill / Ration Card)</li><li>Mobile Number</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Register on Voter Helpline portal</li><li>Fill Form 6 (new) or Form 8 (correction)</li><li>Upload photo and address proof</li><li>Submit and get reference number</li><li>BLO verification at your address</li><li>Download e-EPIC from portal</li></ul>
+      </details>
+      <a href="https://voters.eci.gov.in" target="_blank" class="svc-link" style="color:var(--neon2);border-color:rgba(123,47,255,0.2);background:rgba(123,47,255,0.05);"><i class="fa-solid fa-arrow-up-right-from-square"></i> voters.eci.gov.in</a>
+    </div>
+
+    <!-- RATION -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:var(--green);background:rgba(0,255,136,0.06);border-color:rgba(0,255,136,0.2);"><i class="fa-solid fa-house"></i></div>
+      <h3>Ration Card</h3>
+      <p>New smart ration card, add/remove family members and corrections via TN PDS.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card (all members)</li><li>EB Bill / Address Proof</li><li>Family Passport Photo</li><li>Income Certificate</li><li>Surrender Certificate (if shifting)</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Submit all family Aadhaar docs</li><li>Apply via TNPDS portal</li><li>Field verification by inspector</li><li>Track application status online</li><li>Collect smart ration card</li></ul>
+      </details>
+      <a href="https://www.tnpds.gov.in" target="_blank" class="svc-link" style="color:var(--green);border-color:rgba(0,255,136,0.2);background:rgba(0,255,136,0.04);"><i class="fa-solid fa-arrow-up-right-from-square"></i> tnpds.gov.in</a>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:#f59e0b;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);"><i class="fa-solid fa-file-lines"></i></div>
+      <h3>Certificate Services</h3>
+      <p>Income, community, nativity, legal heir &amp; residence certificates via TN e-District.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card</li><li>Ration Card</li><li>Passport Size Photo</li><li>School TC / Transfer Certificate</li><li>Relevant proof per certificate type</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Select certificate type</li><li>Upload required documents</li><li>Apply on e-District portal</li><li>VAO / Revenue verification</li><li>Issued within 7–15 working days</li><li>Download digitally signed copy</li></ul>
+      </details>
+      <a href="https://tnedistrict.gov.in" target="_blank" class="svc-link" style="color:#f59e0b;border-color:rgba(245,158,11,0.2);background:rgba(245,158,11,0.04);"><i class="fa-solid fa-arrow-up-right-from-square"></i> tnedistrict.gov.in</a>
+    </div>
+
+    <!-- DRIVING LICENCE -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:#818cf8;background:rgba(99,102,241,0.08);border-color:rgba(99,102,241,0.2);"><i class="fa-solid fa-car"></i></div>
+      <h3>Driving Licence</h3>
+      <p>Learner's licence, permanent DL, renewal and address change via Parivahan Sarathi.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card</li><li>Passport Size Photo</li><li>Age Proof (Birth Cert / 10th)</li><li>Address Proof</li><li>LL Certificate (for permanent DL)</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Register on Parivahan portal</li><li>Fill application form</li><li>Upload documents and photo</li><li>Pay portal fee online</li><li>Book slot at RTO Chennai</li><li>Appear for test / verification</li></ul>
+      </details>
+      <a href="https://sarathi.parivahan.gov.in" target="_blank" class="svc-link" style="color:#818cf8;border-color:rgba(99,102,241,0.25);background:rgba(99,102,241,0.05);"><i class="fa-solid fa-arrow-up-right-from-square"></i> sarathi.parivahan.gov.in</a>
+    </div>
+
+    <!-- UDYAM -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon" style="color:var(--green);background:rgba(0,255,136,0.06);border-color:rgba(0,255,136,0.2);"><i class="fa-solid fa-briefcase"></i></div>
+      <h3>Udyam / MSME</h3>
+      <p>Register your small business and get MSME certificate instantly through Udyam portal.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-folder-open"></i> required_docs[]</summary>
+        <ul><li>Aadhaar Card (Owner)</li><li>PAN Card</li><li>Business Address Proof</li><li>Bank Account Details</li><li>NIC Code of Business Activity</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Open Udyam Registration portal</li><li>Verify Aadhaar via OTP</li><li>Fill business details</li><li>Enter NIC activity code</li><li>Submit and download certificate</li></ul>
+      </details>
+      <a href="https://udyamregistration.gov.in" target="_blank" class="svc-link" style="color:var(--green);border-color:rgba(0,255,136,0.2);background:rgba(0,255,136,0.04);"><i class="fa-solid fa-arrow-up-right-from-square"></i> udyamregistration.gov.in</a>
+    </div>
+
+    <!-- XEROX -->
+    <div class="svc-card">
+      <div class="svc-corner"></div>
+      <div class="svc-icon"><i class="fa-solid fa-print"></i></div>
+      <h3>Xerox & Printing</h3>
+      <p>B&W xerox, color prints, scanning, lamination, spiral binding — instant service.</p>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-star"></i> available_services[]</summary>
+        <ul><li>Black & White Xerox (A4/A3)</li><li>Color Printing (A4/A3/Photo)</li><li>Document Lamination</li><li>Scanning — PDF / JPG</li><li>Spiral Binding</li><li>ID Card Printing</li></ul>
+      </details>
+      <details class="docs-toggle"><summary><i class="fa-solid fa-list-check"></i> process_steps[]</summary>
+        <ul><li>Walk in or WhatsApp document</li><li>Select print type and size</li><li>Confirm number of copies</li><li>Same-minute instant printing</li><li>Collect and pay</li></ul>
+      </details>
+      <a onclick="showPage('contact')" class="svc-link"><i class="fa-solid fa-location-dot"></i> Visit → Karambakkam, Porur</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand" style="font-size:15px;cursor:default"><div class="nav-logo"><i class="fa-solid fa-print"></i></div>RAHMAN<span class="brand-rx">.XRX</span></div>
+        <p>Trusted E-Sevai Center in Porur, Chennai. Owner: Mohammed Sulthan.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// navigate</h4>
+        <a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About & Team</a><a onclick="showPage('payment')">Payment</a><a onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>// contact</h4>
+        <a href="tel:9444842282">📞 9444842282</a><a>📍 Karambakkam, Porur</a><a>Chennai — 600116</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Rahman Xerox & E-Sevai Center.</p></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════ ABOUT ══════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="about-grid">
+      <div class="about-visual">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" alt="Office">
+        <div class="about-visual-overlay"></div>
+        <div class="about-badge-float"><strong>2014</strong><span>// founded in Porur</span></div>
+      </div>
+      <div class="about-text">
+        <div class="page-chip" style="margin-bottom:16px;"><i class="fa-solid fa-circle-info"></i> ABOUT US</div>
+        <h2>Serving <em>Porur</em> for over a decade</h2>
+        <p>Rahman Xerox & E-Sevai Center was established in 2014 with one mission — making government services accessible and hassle-free for every citizen in Porur, Karambakkam and surrounding areas.</p>
+        <p>We are an authorized E-Sevai operator handling Aadhaar, PAN, Passport, Patta Chitta, Voter ID, Ration Card, certificates, DL, Udyam and all printing needs.</p>
+
+        <!-- Owner Card -->
+        <div class="owner-card">
+          <div class="owner-avatar">MS</div>
+          <div class="owner-info">
+            <strong>Mohammed Sulthan</strong>
+            <span>// OWNER &amp; FOUNDER · RAHMAN XEROX</span>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <a href="tel:9444842282" class="btn-solid"><i class="fa-solid fa-phone"></i> Call Owner</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM SECTION -->
+    <div class="team-section">
+      <h2 class="section-title">Our <span style="color:var(--neon)">Team</span></h2>
+      <p class="sub">// dedicated staff ready to help you</p>
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-avatar"><i class="fa-solid fa-user"></i></div>
+          <h4>Mohammed Sulthan</h4>
+          <div class="team-role">// Owner & Founder</div>
+          <a href="tel:9444842282" class="team-phone"><i class="fa-solid fa-phone"></i> 9444842282</a>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar"><i class="fa-solid fa-user"></i></div>
+          <h4>Monsoor Ali R</h4>
+          <div class="team-role">// E-Sevai Operator</div>
+          <a href="tel:9629496691" class="team-phone"><i class="fa-solid fa-phone"></i> 9629496691</a>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar"><i class="fa-solid fa-user"></i></div>
+          <h4>Syed</h4>
+          <div class="team-role">// Document Specialist</div>
+          <a href="tel:9499919627" class="team-phone"><i class="fa-solid fa-phone"></i> 9499919627</a>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar"><i class="fa-solid fa-user"></i></div>
+          <h4>Dhusyanth</h4>
+          <div class="team-role">// Printing Operator</div>
+          <a href="tel:9042162037" class="team-phone"><i class="fa-solid fa-phone"></i> 9042162037</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div style="margin-top:64px;margin-bottom:28px;">
+      <h2 class="section-title">Why Choose <span style="color:var(--neon)">Us</span></h2>
+      <p class="section-sub">// reasons customers keep returning</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat"><i class="fa-solid fa-bolt"></i><h4>Fast Processing</h4><p>// Applications submitted same-day.</p></div>
+      <div class="feat"><i class="fa-solid fa-shield-halved"></i><h4>100% Secure</h4><p>// Documents handled with full privacy.</p></div>
+      <div class="feat"><i class="fa-solid fa-indian-rupee-sign"></i><h4>Clear Pricing</h4><p>// No hidden fees. Cost disclosed upfront.</p></div>
+      <div class="feat"><i class="fa-solid fa-headset"></i><h4>Expert Team</h4><p>// Experienced staff for every service.</p></div>
+      <div class="feat"><i class="fa-solid fa-calendar-check"></i><h4>Open 7 Days</h4><p>// Including Sundays for your convenience.</p></div>
+      <div class="feat"><i class="fa-solid fa-qrcode"></i><h4>UPI Payments</h4><p>// GPay, PhonePe, Paytm or cash.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand" style="font-size:15px;cursor:default"><div class="nav-logo"><i class="fa-solid fa-print"></i></div>RAHMAN<span class="brand-rx">.XRX</span></div>
+        <p>Owner: Mohammed Sulthan. Trusted E-Sevai Center in Porur, Chennai.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// navigate</h4>
+        <a onclick="showPage('home')">Home</a><a onclick="showPage('services')">Services</a><a onclick="showPage('payment')">Payment</a><a onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>// team</h4>
+        <a href="tel:9444842282">Mohammed Sulthan (Owner)</a>
+        <a href="tel:9629496691">Monsoor Ali R</a>
+        <a href="tel:9499919627">Syed</a>
+        <a href="tel:9042162037">Dhusyanth</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Rahman Xerox & E-Sevai Center.</p></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════ PAYMENT ══════════════════════════════ -->
+<div class="page" id="page-payment">
+  <div class="payment-wrap">
+    <div class="payment-header">
+      <div class="page-chip" style="margin-bottom:16px;"><i class="fa-solid fa-lock"></i> SECURE PAYMENT</div>
+      <h1>Payment <span style="color:var(--neon)">Options</span></h1>
+      <p>// UPI · GPay · PhonePe · Paytm · Cash at Counter</p>
+    </div>
+    <div class="payment-methods">
+      <div class="pay-card">
+        <span class="pay-icon">📱</span>
+        <h3>UPI / QR Code</h3>
+        <p style="color:var(--muted2);font-size:12px;margin-top:4px;font-family:var(--mono);">// scan with any UPI app</p>
+        <div class="qr-box"><div class="qr-grid" id="qrGrid"></div></div>
+        <div class="upi-id">
+          <span style="color:var(--muted);">@</span>
+          <span id="upiText">9444842282@upi</span>
+          <button class="copy-btn" onclick="copyUPI()" title="Copy UPI ID"><i class="fa-solid fa-copy"></i></button>
+        </div>
+        <p class="pay-note">// GPay · PhonePe · Paytm · BHIM · Any UPI App</p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--neon);padding:5px 11px;border:1px solid rgba(0,245,255,0.2);border-radius:4px;">G Pay</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--neon2);padding:5px 11px;border:1px solid rgba(123,47,255,0.2);border-radius:4px;">PhonePe</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--amber);padding:5px 11px;border:1px solid rgba(255,183,0,0.2);border-radius:4px;">Paytm</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--green);padding:5px 11px;border:1px solid rgba(0,255,136,0.2);border-radius:4px;">BHIM</span>
+        </div>
+      </div>
+      <div class="pay-card" style="border-color:rgba(255,183,0,0.2);">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),var(--neon3));"></div>
+        <span class="pay-icon">💵</span>
+        <h3 style="color:var(--amber);">Cash at Counter</h3>
+        <p style="color:var(--muted2);font-size:12px;margin-top:4px;font-family:var(--mono);">// walk in and pay at our shop</p>
+        <ol class="cash-steps">
+          <li><div class="step-num">1</div><span>Visit No 4/12, Kurinji Street, Karambakkam, Porur</span></li>
+          <li><div class="step-num">2</div><span>Tell our staff the service you need</span></li>
+          <li><div class="step-num">3</div><span>Submit your documents for processing</span></li>
+          <li><div class="step-num">4</div><span>Pay the exact amount — no hidden charges</span></li>
+          <li><div class="step-num">5</div><span>Receive receipt & acknowledgment slip</span></li>
+        </ol>
+        <a href="tel:9444842282" class="btn-solid" style="width:100%;justify-content:center;background:linear-gradient(135deg,var(--amber),#ff9a5c);box-shadow:0 0 18px rgba(255,183,0,0.2);">
+          <i class="fa-solid fa-phone"></i> Call Before Visiting
+        </a>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h2>Service <span style="color:var(--neon)">Pricing</span></h2>
+      <p class="sub">// our fee + govt fee · amounts approximate</p>
+      <div class="price-table">
+        <table>
+          <thead><tr><th>Service</th><th>Our Fee</th><th>Govt. Fee</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Aadhaar Update</td><td class="price-tag">₹ 50</td><td>₹ 50</td><td>₹ 100</td></tr>
+            <tr><td>PAN Card (New)</td><td class="price-tag">₹ 100</td><td>₹ 107</td><td>₹ 207</td></tr>
+            <tr><td>Passport (Fresh)</td><td class="price-tag">₹ 150</td><td>₹ 1500</td><td>₹ 1650</td></tr>
+            <tr><td>Patta Chitta View/Print</td><td class="price-tag">₹ 30</td><td>Free</td><td>₹ 30</td></tr>
+            <tr><td>Voter ID (New / Correction)</td><td class="price-tag">₹ 50</td><td>Free</td><td>₹ 50</td></tr>
+            <tr><td>Ration Card (New)</td><td class="price-tag">₹ 100</td><td>Free</td><td>₹ 100</td></tr>
+            <tr><td>Income Certificate</td><td class="price-tag">₹ 60</td><td>₹ 30</td><td>₹ 90</td></tr>
+            <tr><td>Community Certificate</td><td class="price-tag">₹ 60</td><td>₹ 30</td><td>₹ 90</td></tr>
+            <tr><td>Driving Licence (LL)</td><td class="price-tag">₹ 100</td><td>₹ 200</td><td>₹ 300</td></tr>
+            <tr><td>B&W Xerox (per page)</td><td class="price-tag">₹ 1</td><td>—</td><td>₹ 1</td></tr>
+            <tr><td>Color Print A4</td><td class="price-tag">₹ 10</td><td>—</td><td>₹ 10</td></tr>
+            <tr><td>Lamination (per page)</td><td class="price-tag">₹ 15</td><td>—</td><td>₹ 15</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand" style="font-size:15px;cursor:default"><div class="nav-logo"><i class="fa-solid fa-print"></i></div>RAHMAN<span class="brand-rx">.XRX</span></div>
+        <p>Trusted E-Sevai Center in Porur, Chennai.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// navigate</h4>
+        <a onclick="showPage('home')">Home</a><a onclick="showPage('services')">Services</a><a onclick="showPage('about')">About</a><a onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>// contact</h4>
+        <a href="tel:9444842282">📞 9444842282</a><a>📍 Karambakkam, Porur, Chennai</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Rahman Xerox & E-Sevai Center.</p></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════ CONTACT ══════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="page-chip" style="margin-bottom:16px;"><i class="fa-solid fa-location-dot"></i> FIND US</div>
+        <h1>Get in <em>Touch</em></h1>
+        <p>// visit us in Porur or call any team member directly</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="c-text"><strong>// owner</strong><span>Mohammed Sulthan — <a href="tel:9444842282">9444842282</a></span></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="c-text">
+              <strong>// team</strong>
+              <span>
+                Monsoor Ali R — <a href="tel:9629496691">9629496691</a><br>
+                Syed — <a href="tel:9499919627">9499919627</a><br>
+                Dhusyanth — <a href="tel:9042162037">9042162037</a>
+              </span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="c-text"><strong>// address</strong><span>No 4/12, Kurinji Street, Karambakkam,<br>Porur, Chennai — 600116<br>Near Grace Matric Hr Sec School</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="c-text"><strong>// hours</strong><span>Mon–Sat: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 5:00 PM</span></div>
+          </div>
+        </div>
+        <div class="hours-card">
+          <h3>// business_hours {}</h3>
+          <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">09:00 – 20:00</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">09:00 – 19:00</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time">10:00 – 17:00</span></div>
+          <div class="hours-row"><span class="day">Public Holidays</span><span class="closed">CLOSED</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="map-card">
+          <iframe class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.98!2d80.156!3d13.034!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5260fd6d0bdf99%3A0xbae3b4b5a3af7d2!2sKarambakkam%2C%20Porur%2C%20Chennai%2C%20Tamil%20Nadu%20600116!5e0!3m2!1sen!2sin!4v1700000000000"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-footer">
+            <p><strong>Rahman Xerox & E-Sevai Center</strong><br>
+            No 4/12, Kurinji Street, Karambakkam, Porur<br>
+            Chennai — 600116 · Near Grace Matric Hr Sec School</p>
+            <a href="https://maps.google.com/?q=Karambakkam+Porur+Chennai+600116" target="_blank" class="dir-btn">
+              <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick team contact -->
+        <div style="background:rgba(13,25,40,0.85);border:1px solid var(--border2);border-radius:10px;padding:22px;margin-top:14px;">
+          <p style="font-family:var(--mono);font-size:11px;color:var(--neon);margin-bottom:14px;letter-spacing:0.1em;">// CALL ANY TEAM MEMBER</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="tel:9444842282" style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.15);border-radius:7px;padding:12px 16px;text-decoration:none;transition:0.2s;" onmouseover="this.style.borderColor='rgba(0,245,255,0.35)'" onmouseout="this.style.borderColor='rgba(0,245,255,0.15)'">
+              <span style="font-family:var(--mono);font-size:13px;color:var(--text);">Mohammed Sulthan <span style="font-size:11px;color:var(--neon);margin-left:8px;">OWNER</span></span>
+              <span style="font-family:var(--mono);font-size:13px;color:var(--neon);"><i class="fa-solid fa-phone" style="margin-right:6px;font-size:11px;"></i>9444842282</span>
+            </a>
+            <a href="tel:9629496691" style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,245,255,0.03);border:1px solid var(--border2);border-radius:7px;padding:12px 16px;text-decoration:none;transition:0.2s;" onmouseover="this.style.borderColor='rgba(0,245,255,0.25)'" onmouseout="this.style.borderColor='var(--border2)'">
+              <span style="font-family:var(--mono);font-size:13px;color:var(--text);">Monsoor Ali R</span>
+              <span style="font-family:var(--mono);font-size:13px;color:var(--muted2);"><i class="fa-solid fa-phone" style="margin-right:6px;font-size:11px;color:var(--neon);"></i>9629496691</span>
+            </a>
+            <a href="tel:9499919627" style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,245,255,0.03);border:1px solid var(--border2);border-radius:7px;padding:12px 16px;text-decoration:none;transition:0.2s;" onmouseover="this.style.borderColor='rgba(0,245,255,0.25)'" onmouseout="this.style.borderColor='var(--border2)'">
+              <span style="font-family:var(--mono);font-size:13px;color:var(--text);">Syed</span>
+              <span style="font-family:var(--mono);font-size:13px;color:var(--muted2);"><i class="fa-solid fa-phone" style="margin-right:6px;font-size:11px;color:var(--neon);"></i>9499919627</span>
+            </a>
+            <a href="tel:9042162037" style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,245,255,0.03);border:1px solid var(--border2);border-radius:7px;padding:12px 16px;text-decoration:none;transition:0.2s;" onmouseover="this.style.borderColor='rgba(0,245,255,0.25)'" onmouseout="this.style.borderColor='var(--border2)'">
+              <span style="font-family:var(--mono);font-size:13px;color:var(--text);">Dhusyanth</span>
+              <span style="font-family:var(--mono);font-size:13px;color:var(--muted2);"><i class="fa-solid fa-phone" style="margin-right:6px;font-size:11px;color:var(--neon);"></i>9042162037</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand" style="font-size:15px;cursor:default"><div class="nav-logo"><i class="fa-solid fa-print"></i></div>RAHMAN<span class="brand-rx">.XRX</span></div>
+        <p>Owner: Mohammed Sulthan. Trusted E-Sevai Center in Porur, Chennai.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// navigate</h4>
+        <a onclick="showPage('home')">Home</a><a onclick="showPage('services')">Services</a><a onclick="showPage('about')">About</a><a onclick="showPage('payment')">Payment</a>
+      </div>
+      <div class="footer-col">
+        <h4>// team</h4>
+        <a href="tel:9444842282">Mohammed Sulthan (Owner)</a>
+        <a href="tel:9629496691">Monsoor Ali R</a>
+        <a href="tel:9499919627">Syed</a>
+        <a href="tel:9042162037">Dhusyanth</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Rahman Xerox & E-Sevai Center · Porur, Chennai</p>
+      <p style="color:var(--muted);">Owner: Mohammed Sulthan</p>
+    </div>
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-check"></i> UPI ID copied!</div>
+
+<script>
+// PAGE ROUTING
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+id);
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function copyUPI(){
+  const upi=document.getElementById('upiText').textContent;
+  navigator.clipboard.writeText(upi).then(()=>{
+    const t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  });
+}
+
+// QR GRID
+(function(){
+  const g=document.getElementById('qrGrid');
+  if(!g)return;
+  const p=[1,1,1,1,1,1,1,0,1,0,1,1,0,0,0,0,0,1,0,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1,0,1,1,1,0,1,1,0,0,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1,1,0,1,1,0,0,0,0,0,1,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,1,1,0,1,0,1,1,0,1,0,0,1,1,0,1,0,1,0];
+  p.forEach(b=>{const c=document.createElement('div');c.className='qr-c';c.style.background=b?'#000':'transparent';g.appendChild(c);});
+})();
+
+// FLOATING PARTICLES
+(function(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const x=Math.random()*100;
+    const dur=8+Math.random()*20;
+    const delay=Math.random()*20;
+    const size=1+Math.random()*2;
+    p.style.cssText=`left:${x}vw;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s;opacity:${0.2+Math.random()*0.4}`;
+    container.appendChild(p);
+  }
+})();
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+},{threshold:0.07});
+document.querySelectorAll('.svc-card,.pay-card,.feat,.contact-item,.team-card').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(16px)';
+  el.style.transition='opacity 0.45s ease,transform 0.45s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
